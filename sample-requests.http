@@ -1,0 +1,19 @@
+### 1) Nearest warehouse
+GET http://localhost:8080/api/v1/warehouse/nearest?sellerId=1&productId=1
+
+### 2) Shipping charge from warehouse to customer
+GET http://localhost:8080/api/v1/shipping-charge?warehouseId=1&customerId=1&deliverySpeed=standard&weightKg=3
+
+### 3) End-to-end shipping charge calculation
+POST http://localhost:8080/api/v1/shipping-charge/calculate
+Content-Type: application/json
+
+{
+  "sellerId": 2,
+  "customerId": 2,
+  "deliverySpeed": "express",
+  "items": [
+    { "productId": 2, "quantity": 1 },
+    { "productId": 3, "quantity": 1 }
+  ]
+}
